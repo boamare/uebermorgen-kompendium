@@ -600,3 +600,7 @@ h1,h2,h3,h4{font-weight:400;letter-spacing:-.03em;line-height:1.12}
 a.src{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:currentColor;opacity:.72;font-size:.92em;white-space:nowrap;transition:opacity .2s}
 a.src:hover{opacity:1}
 .label,.stat span,.sr-k,.part-n,.card-k,.foot h4,.toc-h,.tag,.weiter h3 small,.pn span{text-transform:none}
+
+/* Wortmarke: Insights kursiv */
+.brand em,.foot-brand em{font-style:italic}
+.mast h1 .wm{font-style:italic}
