@@ -601,6 +601,9 @@ a.src{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text
 a.src:hover{opacity:1}
 .label,.stat span,.sr-k,.part-n,.card-k,.foot h4,.toc-h,.tag,.weiter h3 small,.pn span{text-transform:none}
 
-/* Wortmarke: Insights kursiv */
+/* Wortmarke: Insights kursiv.
+   Nur dort, wo eine echte Kursive existiert (Helvetica Neue).
+   Im Masthead laeuft BAUKASTEN, von der es nur den Bold-Schnitt gibt -
+   italic erzeugte dort eine errechnete Schraegstellung. Bewusst aufrecht. */
 .brand em,.foot-brand em{font-style:italic}
-.mast h1 .wm{font-style:italic}
+.mast h1 .wm{font-style:normal}
