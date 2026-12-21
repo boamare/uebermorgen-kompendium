@@ -36,6 +36,19 @@
     var sel=-1;
     function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/₂/g,'2');}
     var idx=SI.map(function(it){it.n=norm(it.t+' '+it.s+' '+it.x);it.nt=norm(it.t);return it;});
+    // Die Liste ist fixiert positioniert (siehe .sr-box im CSS) und wird
+    // hier unter das Eingabefeld gehaengt. Hoehe auf den Platz bis zum
+    // unteren Rand begrenzen, damit sie nie aus dem Bild laeuft.
+    function place(){
+      var r=q.getBoundingClientRect();
+      if(r.bottom<72){box.hidden=true;return;}
+      box.style.left=r.left+'px';
+      box.style.width=r.width+'px';
+      box.style.top=(r.bottom+6)+'px';
+      box.style.maxHeight=Math.max(180,Math.min(420,window.innerHeight-r.bottom-20))+'px';
+    }
+    window.addEventListener('scroll',function(){if(!box.hidden)place();},{passive:true});
+    window.addEventListener('resize',function(){if(!box.hidden)place();});
     function render(){
       var v=norm(q.value.trim());
       if(v.length<2){box.hidden=true;return;}
@@ -44,7 +57,7 @@
       res.sort(function(a,b){var sa=(a.nt.indexOf(v)===0?0:a.nt.indexOf(v)>-1?1:2)+(a.k==='Dossier'?-0.5:0),sb=(b.nt.indexOf(v)===0?0:b.nt.indexOf(v)>-1?1:2)+(b.k==='Dossier'?-0.5:0);return sa-sb;});
       res=res.slice(0,9);sel=-1;
       box.innerHTML=res.length?res.map(function(it){return '<a href="'+it.u+'"'+(it.e?' target="_blank" rel="noopener"':'')+' style="--c:'+it.c+'"><span class="sr-k">'+it.k+'</span><span class="sr-t">'+it.t+'</span><span class="sr-s">'+it.s+'</span></a>';}).join(''):'<div class="sr-empty">'+(document.documentElement.lang==='en'?'Nothing found. Try another term.':'Nichts gefunden. Versuchen Sie einen anderen Begriff.')+'</div>';
-      box.hidden=false;
+      box.hidden=false;place();
     }
     q.addEventListener('input',render);
     q.addEventListener('focus',render);
